@@ -1,5 +1,7 @@
 import pytest
-from shop import Cart, Product, PercentageCoupon
+
+from shop import Cart, PercentageCoupon, Product
+
 
 @pytest.fixture
 def cart() -> Cart:
@@ -8,6 +10,7 @@ def cart() -> Cart:
     cart += Product("сыр", 320.0, 1)
     cart += Product("кофе", 80.25, 3)
     return cart
+
 
 @pytest.fixture
 def coupon_10_per() -> PercentageCoupon:

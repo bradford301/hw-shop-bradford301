@@ -1,5 +1,7 @@
 import pytest
+
 from shop.products import Product
+
 
 @pytest.mark.parametrize(
     "name, price, quantity, total",
@@ -12,6 +14,7 @@ from shop.products import Product
 )
 def test_product_total(name, price, quantity, total):
     assert Product(name, price, quantity).total == total
+
 
 @pytest.mark.parametrize(
     "name, price, quantity",
