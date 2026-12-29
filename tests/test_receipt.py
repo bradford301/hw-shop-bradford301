@@ -1,3 +1,4 @@
+from shop.coupons import FixedCoupon
 from shop.receipt import Receipt
 
 
@@ -24,3 +25,10 @@ def test_receipt_amounts(cart, coupon_10_per):
     receipt = str(Receipt(cart, coupon_10_per))
     assert "859.75" in receipt
     assert "773.77" in receipt
+
+
+def test_receipt_with_fix_coupon(cart):
+    coupon_50_fix = FixedCoupon(50)
+    receipt = str(Receipt(cart, coupon_50_fix))
+    assert "К оплате" in receipt
+    assert "809.75" in receipt

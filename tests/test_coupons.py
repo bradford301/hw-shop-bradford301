@@ -43,12 +43,14 @@ def test_percent_repr(coupon_10_per: PercentageCoupon):
     "discount_amount, discounted_total",
     [
         (50, 809.75),
-        (10_000, 0.00),
+        (10_000, 0.0),
     ],
     ids=["amount-in-normal-range", "over-discount-ok"],
 )
 def test_fixed_discount(discount_amount, cart: Cart, discounted_total: float):
-    assert FixedCoupon(discount_amount)(cart) == discounted_total
+    result = FixedCoupon(discount_amount)(cart)
+    assert result == discounted_total
+    assert isinstance(result, float)
 
 
 def test_fixed_validation():

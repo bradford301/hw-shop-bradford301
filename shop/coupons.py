@@ -27,7 +27,7 @@ class FixedCoupon:
         self.amount = amount
 
     def __call__(self, cart: Cart) -> float:
-        to_be_paid = max(0, cart.total - self.amount)
+        to_be_paid = max(0.0, cart.total - self.amount)
         return round(to_be_paid, 2)
 
     def __eq__(self, other: "FixedCoupon") -> bool:

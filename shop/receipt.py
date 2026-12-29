@@ -19,8 +19,13 @@ class Receipt:
         disc_value = ""
         amount_due = ""
         if self.coupon:
-            disc_value = f"{f'Скидка {self.coupon.percent}%:':<18}{self.coupon(self.cart) - self.cart.total:>12.2f}\n"
-            amount_due = f"{'К оплате:':<18}{self.coupon(self.cart):>12.2f}"
+            if isinstance(self.coupon, PercentageCoupon):
+                label = f"Скидка {self.coupon.percent}%:"
+            else:
+                label = f"Скидка {self.coupon.amount}₽:"
+            to_pay = self.coupon(self.cart)
+            disc_value = f"{label:<18}{to_pay - self.cart.total:>12.2f}\n"
+            amount_due = f"{'К оплате:':<18}{to_pay:>12.2f}"
         return header + positions + separator + amount + disc_value + amount_due
 
     def __len__(self) -> int:
